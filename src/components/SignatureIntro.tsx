@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { motion, useMotionValue, useSpring, AnimatePresence } from 'framer-motion';
-import logoText from '../assets/logo_text.png';
+import { motion, useMotionValue, useSpring } from 'framer-motion';
 
 interface SignatureIntroProps {
   onComplete: () => void;
@@ -112,12 +111,12 @@ export const SignatureIntro: React.FC<SignatureIntroProps> = ({ onComplete }) =>
       </svg>
 
       {/* Center Logo construction */}
-      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '2rem', position: 'relative', zIndex: 10 }}>
+      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', position: 'relative', zIndex: 10 }}>
         
         {/* The Eye Logo SVG */}
         <svg
-          width="200"
-          height="140"
+          width={isMobile ? "240" : "320"}
+          height={isMobile ? "168" : "224"}
           viewBox="0 0 200 140"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
@@ -218,25 +217,7 @@ export const SignatureIntro: React.FC<SignatureIntroProps> = ({ onComplete }) =>
           )}
         </svg>
 
-        {/* Logo Text Fading In */}
-        <AnimatePresence>
-          {stage === 'logo' && (
-            <motion.img
-              src={logoText}
-              alt="Optic Nest"
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1.0, ease: 'easeOut' }}
-              style={{
-                height: isMobile ? '80px' : '220px',
-                width: 'auto',
-                userSelect: 'none',
-                pointerEvents: 'none',
-                filter: 'brightness(1.05)',
-              }}
-            />
-          )}
-        </AnimatePresence>
+
 
 
       </div>
