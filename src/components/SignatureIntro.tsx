@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { motion, useMotionValue, useSpring, AnimatePresence } from 'framer-motion';
+import logoText from '../assets/logo_text.png';
 
 interface SignatureIntroProps {
   onComplete: () => void;
@@ -212,36 +213,20 @@ export const SignatureIntro: React.FC<SignatureIntroProps> = ({ onComplete }) =>
         {/* Logo Text Fading In */}
         <AnimatePresence>
           {stage === 'logo' && (
-            <motion.div
+            <motion.img
+              src={logoText}
+              alt="Optic Nest"
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1.0, ease: 'easeOut' }}
               style={{
-                fontFamily: 'var(--font-title)',
-                display: 'flex',
-                gap: '0.45rem',
-                fontSize: '1.8rem',
-                fontWeight: 800,
-                letterSpacing: '0.15em',
+                height: '42px',
+                width: 'auto',
                 userSelect: 'none',
+                pointerEvents: 'none',
+                filter: 'brightness(1.05)',
               }}
-            >
-              {/* OPTIC */}
-              <span className="text-gold">O</span>
-              <span>P</span>
-              <span>T</span>
-              <span className="text-gold">I</span>
-              <span>C</span>
-              
-              {/* Spacer */}
-              <span style={{ width: '10px' }} />
-
-              {/* NEST */}
-              <span>N</span>
-              <span className="text-gold">E</span>
-              <span>S</span>
-              <span>T</span>
-            </motion.div>
+            />
           )}
         </AnimatePresence>
 
