@@ -9,6 +9,14 @@ interface SignatureIntroProps {
 export const SignatureIntro: React.FC<SignatureIntroProps> = ({ onComplete }) => {
   const [stage, setStage] = useState<'darkness' | 'iris' | 'pupil' | 'logo' | 'complete'>('darkness');
   const [mouseActive, setMouseActive] = useState(true);
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    setIsMobile(window.innerWidth < 768);
+    const handleResize = () => setIsMobile(window.innerWidth < 768);
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
 
   // Mouse coordinate tracking for the elegant pupil movement
   const mouseX = useMotionValue(0);
@@ -220,7 +228,7 @@ export const SignatureIntro: React.FC<SignatureIntroProps> = ({ onComplete }) =>
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1.0, ease: 'easeOut' }}
               style={{
-                height: '42px',
+                height: isMobile ? '80px' : '220px',
                 width: 'auto',
                 userSelect: 'none',
                 pointerEvents: 'none',
@@ -230,24 +238,7 @@ export const SignatureIntro: React.FC<SignatureIntroProps> = ({ onComplete }) =>
           )}
         </AnimatePresence>
 
-        {/* Elegant Sub-label */}
-        {stage === 'logo' && (
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 0.4 }}
-            transition={{ delay: 0.8, duration: 0.8 }}
-            style={{
-              fontFamily: 'var(--font-sans)',
-              fontSize: '0.75rem',
-              letterSpacing: '0.3em',
-              textTransform: 'uppercase',
-              color: '#FFFFFF',
-              marginTop: '-1rem',
-            }}
-          >
-            Bangalore
-          </motion.p>
-        )}
+
       </div>
 
       {/* Skip Button */}
