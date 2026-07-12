@@ -1,0 +1,17 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Showrooms metadata: Read-only for public, write-only for admin
+    match /showrooms/{showroom} {
+      allow read: if true;
+      allow write: if false;
+    }
+    
+    // Appointments: Direct client reads/writes are disabled.
+    // Bookings and slots queries are processed securely through Cloud Functions.
+    match /appointments/{appointment} {
+      allow read, write: if false;
+    }
+  }
+}
