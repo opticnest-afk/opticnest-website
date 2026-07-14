@@ -2210,29 +2210,29 @@ function App() {
                   <div style={{ gridColumn: isMobile ? 'span 12' : 'span 6', display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
                     {[
                       {
-                        name: 'HSR Layout Branch',
-                        address: 'No. 2340/24, Sector 2, 17th Cross, 24th Main Road, HSR Layout, Bengaluru, Karnataka 560102 (Opposite Sri Basaveshwara Gayatri Temple)',
-                        phone: '+91 80 6291 5507',
+                        name: 'Optic Nest - HSR Layout (Essilor Expert Store)',
+                        address: '17th Cross, 24th Main Rd, near Sri Basaveshwara Gayatri Temple, HSR Layout, Bengaluru, Karnataka 560102',
+                        phone: '+91 99001 45844',
                         hours: '10:00 AM - 9:30 PM (Daily)',
                         mapLink: 'https://maps.app.goo.gl/qFFSQmndwJ6QKty9A?g_st=ic',
                       },
                       {
-                        name: 'Sarjapur Main Road Branch',
-                        address: 'No. 65/1C, Sarjapur Main Road, Kaikondrahalli, Bengaluru, Karnataka 560035 (Opposite Muthoot Finance, Next to Airtel Store)',
-                        phone: '+91 98860 09067',
+                        name: 'Optic Nest - Sarjapur Road (Essilor Expert Store)',
+                        address: '65/1 C, Sarjapur Main Rd, next to Airtel Store, above V Care Pet, Kaikondrahalli, Bengaluru, Karnataka 560035',
+                        phone: '+91 99450 74433',
                         hours: '10:00 AM - 9:30 PM (Daily)',
                         mapLink: 'https://maps.app.goo.gl/8wRZdn3Ey7VcUEJb9?g_st=ic',
                       },
                       {
-                        name: 'Hosa Road Branch',
-                        address: 'Ground Floor, KCR Complex, Survey No. 45/10, New No. 10/1, Parappana Agrahara, Hosa Road, Electronic City, Bengaluru, Karnataka 560100 (Opposite Sashti Cafe)',
+                        name: 'Optic Nest - Hosa Road (Zeiss Vision Expert)',
+                        address: 'Ground Floor, KCR Complex, Survey No.45/10, Parappana Agrahara, Opp. Sashti Café, Hosa Road, Electronic City, Bengaluru, Karnataka 560100',
                         phone: '+91 99804 92795',
                         hours: '10:00 AM - 9:30 PM (Daily)',
                         mapLink: 'https://maps.app.goo.gl/TZkrmjB5TWzqpkPz5?g_st=ic',
                       },
                       {
-                        name: 'Whitefield Branch',
-                        address: 'Shop No. 1, Varthur Main Road, Ramagondanahalli, Whitefield, Bengaluru, Karnataka 560066 (Opposite Sigma Soft Tech Park)',
+                        name: 'Optic Nest - Whitefield (Essilor Expert Store)',
+                        address: 'Shop no.1, Varthur Main Rd, opp. Sigma Soft Tech Park, Ramagondanahalli, Whitefield, Bengaluru, Karnataka 560066',
                         phone: '+91 98809 99557',
                         hours: '10:00 AM - 9:30 PM (Daily)',
                         mapLink: 'https://maps.app.goo.gl/oqJcLodrV94yrvgC8?g_st=ic',
@@ -2409,7 +2409,7 @@ function App() {
               </div>
             </section>
               </>
-            ) : currentView === 'booking' ? (
+            ) : (currentView === 'booking' || currentView === 'shop') ? (
               <BookingPageView onBack={() => { setCurrentView('home'); window.scrollTo({ top: 0, behavior: 'smooth' }); }} />
             ) : (
               <ProductCatalog onAddToCart={handleAddToCart} cartItems={cart} initialCategory={shopCategory} onBack={() => { setCurrentView('home'); window.scrollTo({ top: 0, behavior: 'smooth' }); }} />
