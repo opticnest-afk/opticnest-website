@@ -1,3 +1,4 @@
+// Force Vercel rebuild for dark theme restoration
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ReactLenis } from 'lenis/react';
